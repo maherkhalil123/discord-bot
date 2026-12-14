@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "discord-mod-welcome-bot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "durable_objects": {
+    "bindings": [{ "name": "GATEWAY", "class_name": "DiscordGateway" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DiscordGateway"] }],
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": {
+    "ALLOWED_GUILD_ID": "1565676951073722440",
+    "WELCOME_CHANNEL_ID": "1565676951899869206",
+    "WELCOME_MESSAGE": "Welcome {user} to **{server}**! You are member #{memberCount}.",
+    "BANNED_WORDS": "",
+    "ALLOWED_DOMAINS": "youtube.com,youtu.be,github.com,tenor.com,giphy.com,cdn.discordapp.com,media.discordapp.net",
+    "ENGLISH_ONLY": "true",
+    "EXEMPT_ROLE_IDS": ""
+  }
+}

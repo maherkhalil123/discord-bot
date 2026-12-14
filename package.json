@@ -1,0 +1,15 @@
+{
+  "name": "discord-mod-welcome-bot",
+  "version": "1.0.0",
+  "description": "Discord moderation and welcome bot on Cloudflare Workers + Durable Objects",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "register": "node --env-file=.env scripts/register-commands.js",
+    "test": "node --test"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
