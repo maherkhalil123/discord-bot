@@ -1,17 +1,46 @@
-export const guildId = (env) => env.ALLOWED_GUILD_ID || "1565676951073722440";
-export const welcomeChannelId = (env) => env.WELCOME_CHANNEL_ID || "1565676951899869206";
+// ===== Default values =====
+const DEFAULTS = {
+  guildId: "1565676951073722440",
+  welcomeChannelId: "1565676951899869206",
+  welcomeMessage: "Welcome {user} to **{server}**! You are member #{memberCount}.",
+};
 
-export const DEFAULT_WELCOME = "Welcome {user} to **{server}**! You are member #{memberCount}.";
+export const DEFAULT_WELCOME = DEFAULTS.welcomeMessage;
 
-export const list = (value) =>
-  (value || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+// ===== IDs =====
+export function guildId(env) {
+  return env.ALLOWED_GUILD_ID || DEFAULTS.guildId;
+}
 
-/** Initial settings. Slash command changes are stored in the Durable Object. */
-export const defaultSettings = (env) => ({
-  bannedWords: list(env.BANNED_WORDS),
-  allowedDomains: list(env.ALLOWED_DOMAINS),
-  englishOnly: env.ENGLISH_ONLY !== "false",
-  exemptChannels: [],
-  allowedWords: [],
-  welcomeMessage: env.WELCOME_MESSAGE || DEFAULT_WELCOME,
-});
+export function welcomeChannelId(env) {
+  return env.WELCOME_CHANNEL_ID || DEFAULTS.welcomeChannelId;
+}
+
+// ===== Turns "a, B, c" into ["a", "b", "c"] =====
+export function list(value = "") {
+  const items = [];
+  for (const part of value.split(",")) {
+    const item = part.trim().toLowerCase();
+    if (item) items.push(item);
+  }
+  return items;
+}
+
+// ===== Initial settings (slash commands can change them later) =====
+export function defaultSettings(env) {
+  const { BANNED_WORDS, ALLOWED_DOMAINS, ENGLISH_ONLY, WELCOME_MESSAGE } = env;
+
+  return {
+    // Moderation
+    bannedWords: list(BANNED_WORDS),
+    allowedDomains: list(ALLOWED_DOMAINS),
+
+    // English-only rule
+    englishOnly: ENGLISH_ONLY !== "false",
+    exemptChannels: [],
+    allowedWords: [],
+
+    // Welcome
+    welcomeMessage: WELCOME_MESSAGE || DEFAULT_WELCOME,
+  };
+}
